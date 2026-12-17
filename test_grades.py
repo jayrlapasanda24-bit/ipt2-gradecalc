@@ -71,3 +71,21 @@ def test_out_of_range_score_raises_value_error(prelim, midterm, finals):
 
 def test_grade_is_rounded_to_two_decimal_places():
     assert compute_final_grade(1.01, 1.02, 1.03) == pytest.approx(1.02)
+ 
+# ---------------------------------------------------------------------
+# Integration tests for final grade and passing remark
+# ---------------------------------------------------------------------
+@pytest.mark.parametrize(
+    ("prelim", "midterm", "finals", "expected_grade", "expected_remark"),
+    [
+        (74, 75, 75, 74.70, "FAILED"),
+        (74, 76, 75, 75.00, "PASSED"),
+        (76, 75, 75, 75.30, "PASSED"),
+    ],
+)
+def test_final_grade_and_remark(
+    prelim, midterm, finals, expected_grade, expected_remark
+):
+    final_grade = compute_final_grade(prelim, midterm, finals)
+    assert final_grade == pytest.approx(expected_grade)
+    assert remark(final_grade) == expected_remark
