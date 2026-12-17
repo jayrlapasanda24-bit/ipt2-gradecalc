@@ -8,7 +8,7 @@ It computes a final grade (30% prelim, 30% midterm, 40% finals) and a PASSED/FAI
 
 ## Team
 
-Team description: Our team focuses on testing the grade calculator and working together to make sure it produces reliable results.
+Team description: Our team works together to build and test a simple Python grade calculator that makes computing student grades easier, more accurate, and reliable.
 
 | Role      | Name | GitHub username |
 |-----------|------|-----------------|
